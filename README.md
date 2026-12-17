@@ -46,7 +46,14 @@ This repository preserves multi-semester coursework in a review-friendly format.
 
 ## Interactive Browser Previews
 
-University coursework demos are being added individually. Current previews: **[Banking System](https://alishah1029384756.github.io/AliShah1029384756/demos/university-banking/)** ([case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-banking.html)) and **[Inventory Management System](https://alishah1029384756), and **[Student Management System](https://alishah1029384756.github.io/AliShah1029384756/demos/university-student-management/)** ([case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-student-management.html)).github.io/AliShah1029384756/demos/university-inventory/)** ([case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-inventory.html)). Browse the [complete portfolio demo gallery](https://alishah1029384756.github.io/AliShah1029384756/demos/) for the current published set.
+Dedicated browser adaptations are being added one at a time after source inspection. Current previews:
+- [Banking System](https://alishah1029384756.github.io/AliShah1029384756/demos/university-banking/) · [case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-banking.html)
+- [Inventory Management System](https://alishah1029384756.github.io/AliShah1029384756/demos/university-inventory/) · [case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-inventory.html)
+- [Student Management System](https://alishah1029384756.github.io/AliShah1029384756/demos/university-student-management/) · [case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-student-management.html)
+- [Discrete Project](https://alishah1029384756.github.io/AliShah1029384756/demos/university-discrete/) · [case study](https://alishah1029384754756.github.io/AliShah1029384756/projects/university-discrete.html)
+- [ECommerce Database](https://alishah1029384756.github.io/AliShah1029384756/demos/university-ecommerce-database/) · [case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-ecommerce-database.html)
+
+Browse the [complete portfolio demo gallery](https://alishah1029384756.github.io/AliShah1029384756/demos/) for the current published set.
 
 ## Domain Snapshot
 
