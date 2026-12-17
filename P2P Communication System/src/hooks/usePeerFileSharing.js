@@ -27,8 +27,11 @@ export const usePeerFileSharing = (peers, selectedFolder) => {
                 }
             }
             setLocalFiles(files);
+            return files;
         } catch (error) {
             console.error('Error loading local files:', error);
+            setLocalFiles([]);
+            return [];
         }
     };
 
