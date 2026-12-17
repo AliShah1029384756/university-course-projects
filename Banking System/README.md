@@ -55,6 +55,14 @@ g++ Banking.cpp -o banking -pthread
 11. Process I/O Requests
 12. Exit
 
+## Interactive Browser Preview
+
+- **[Open Banking System demo](https://alishah1029384756.github.io/AliShah1029384756/demos/university-banking/)**
+- **[Read portfolio case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-banking.html)**
+- [Browse all university project demos](https://alishah1029384756.github.io/AliShah1029384756/demos/)
+
+> Browser preview is an educational simulation with fictional data. It does not execute the original C++ program or OS-level APIs.
+
 ## Notes
 
 - On Windows, WSL or a POSIX-compatible environment is recommended because of Linux-specific APIs.
