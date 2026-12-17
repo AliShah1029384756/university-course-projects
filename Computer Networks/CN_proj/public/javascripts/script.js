@@ -26,7 +26,7 @@ createRoomButton.addEventListener("click", () => {
   username = usernameInput.value.trim();
   if (roomName && username) {
     socket.emit("createRoom", { roomName, username });
-    currentRoom = roomName;
+    currentRoom = null;
   }
 });
 
@@ -35,15 +35,19 @@ joinRoomButton.addEventListener("click", () => {
   username = usernameInput.value.trim();
   if (roomName && username) {
     socket.emit("joinRoom", { roomName, username });
-    currentRoom = roomName;
+    currentRoom = null;
   }
 });
 
 chatForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const message = chatInput.value.trim();
+  if (!currentRoom) {
+    messageElement.textContent = "Create or join a room before chatting.";
+    return;
+  }
   if (message) {
-    socket.emit("sendMessage", { message, username, roomName: currentRoom });
+    socket.emit("sendMessage", { message, roomName: currentRoom });
     chatInput.value = "";
   }
 });
@@ -164,6 +168,11 @@ const renderBoard = () => {
   }
 };
 
+socket.on("roomJoined", ({ roomName, role }) => {
+  currentRoom = roomName;
+  messageElement.textContent = "Joined " + roomName + " as " + (role === "w" ? "White" : role === "b" ? "Black" : "Spectator") + ".";
+});
+
 socket.on("PlayerRole", (role) => {
   playerRole = role;
   renderBoard();
@@ -176,11 +185,6 @@ socket.on("spectator", () => {
 
 socket.on("boardState", (fen) => {
   chess.load(fen);
-  renderBoard();
-});
-
-socket.on("move", (move) => {
-  chess.move(move);
   renderBoard();
 });
 
@@ -197,7 +201,7 @@ socket.on("updateUsers", (users) => {
   });
 });
 
-socket.on("error", (message) => {
+socket.on("appError", (message) => {
   messageElement.textContent = message;
   setTimeout(() => (messageElement.textContent = ""), 3000);
 });
@@ -207,18 +211,22 @@ socket.on("opponentJoined", () => {
   setTimeout(() => (messageElement.textContent = ""), 3000);
 });
 
-socket.on("spectatorAvailable", () => {
-  if (confirm("A pair is available. Do you want to join the game?")) {
-    socket.emit("spectatorResponse", true, currentRoom);
+socket.on("spectatorAvailable", (roomName) => {
+  if (roomName !== currentRoom) return;
+  if (confirm("A player seat is available. Do you want to join the game?")) {
+    socket.emit("spectatorResponse", true, roomName);
   } else {
-    socket.emit("spectatorResponse", false, currentRoom);
+    socket.emit("spectatorResponse", false, roomName);
   }
 });
 
-socket.on("chatMessage", ({ message, username }) => {
+socket.on("chatMessage", ({ message, username, role }) => {
   const messageElement = document.createElement("div");
   messageElement.classList.add("message");
-  messageElement.innerHTML = `<strong>${username}:</strong> ${message}`;
+  const sender = document.createElement("strong");
+  sender.textContent = String(username || "Player") + " (" + String(role || "Player") + "): ";
+  messageElement.appendChild(sender);
+  messageElement.appendChild(document.createTextNode(String(message || "")));
   chatMessages.appendChild(messageElement);
   chatMessages.scrollTop = chatMessages.scrollHeight;
 });
@@ -238,8 +246,20 @@ const showPossibleMoves = (row, col) => {
         move.to.charCodeAt(0) - 97
       }"]`
     );
-    targetSquare.classList.add("possible-move");
+    if (targetSquare) targetSquare.classList.add("possible-move");
   });
 };
 
 renderBoard();
+
+
+socket.on("invalidMove", () => {
+  messageElement.textContent = "That move is not valid for your turn.";
+  setTimeout(() => { if (messageElement.textContent === "That move is not valid for your turn.") messageElement.textContent = ""; }, 2500);
+});
+socket.on("connect_error", () => {
+  messageElement.textContent = "Could not connect to the game server. Check that the server is running.";
+});
+socket.on("opponentLeft", () => {
+  messageElement.textContent = "Your opponent left the room.";
+});
