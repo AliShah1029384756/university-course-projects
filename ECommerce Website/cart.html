@@ -299,47 +299,49 @@
 
 
   <script>
-  const userId = 'USER_ID'; // Get this from session or localStorage
-
-  async function loadCart() {
-    const res = await fetch(`/api/cart/${userId}`);
-    const cart = await res.json();
-
-    const tableBody = document.querySelector('tbody');
-    tableBody.innerHTML = '';
-
-    let total = 0;
-
-    cart.items.forEach(item => {
-      const row = document.createElement('tr');
-      row.innerHTML = `
-        <td class="product-thumbnail"><img src="${item.image}" class="img-fluid"></td>
-        <td class="product-name"><h2 class="h5">${item.name}</h2></td>
-        <td>Rs ${item.price.toLocaleString()}</td>
-        <td>${item.quantity}</td>
-        <td>Rs ${(item.price * item.quantity).toLocaleString()}</td>
-        <td><button onclick="removeItem('${item.productId}')" class="btn btn-black btn-sm">X</button></td>
-      `;
-      tableBody.appendChild(row);
-
-      total += item.price * item.quantity;
+(function(){
+  const KEY='cart';
+  const money=n=>'Rs '+Number(n||0).toLocaleString('en-PK');
+  function readCart(){try{const value=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(value)?value:[];}catch(e){return [];}}
+  function writeCart(items){localStorage.setItem(KEY,JSON.stringify(items));}
+  function render(){
+    const items=readCart(),body=document.querySelector('.site-blocks-table tbody');
+    body.replaceChildren();
+    let total=0;
+    items.forEach(item=>{
+      const price=Number(item.price),qty=Math.max(1,Math.min(99,parseInt(item.quantity,10)||1));
+      const line=price*qty;total+=line;
+      const tr=document.createElement('tr');
+      const img=document.createElement('img');img.className='img-fluid';img.alt=item.name||'Product';img.src=String(item.image||'').startsWith('images/')?item.image:'images/product-1.png';
+      const thumb=document.createElement('td');thumb.className='product-thumbnail';thumb.append(img);
+      const name=document.createElement('td');name.className='product-name';const h=document.createElement('h2');h.className='h5';h.textContent=item.name||'Product';name.append(h);
+      const priceCell=document.createElement('td');priceCell.textContent=money(price);
+      const qtyCell=document.createElement('td');const wrap=document.createElement('div');wrap.className='quantity-container d-flex align-items-center';wrap.style.maxWidth='130px';
+      const minus=document.createElement('button');minus.type='button';minus.className='btn btn-outline-black';minus.textContent='−';minus.dataset.qty='minus';minus.dataset.id=item.id;
+      const input=document.createElement('input');input.className='form-control text-center';input.type='number';input.min='1';input.max='99';input.value=qty;input.dataset.qty='set';input.dataset.id=item.id;
+      const plus=document.createElement('button');plus.type='button';plus.className='btn btn-outline-black';plus.textContent='+';plus.dataset.qty='plus';plus.dataset.id=item.id;
+      wrap.append(minus,input,plus);qtyCell.append(wrap);
+      const lineCell=document.createElement('td');lineCell.textContent=money(line);
+      const removeCell=document.createElement('td');const remove=document.createElement('button');remove.type='button';remove.className='btn btn-black btn-sm';remove.textContent='Remove';remove.dataset.remove=item.id;removeCell.append(remove);
+      tr.append(thumb,name,priceCell,qtyCell,lineCell,removeCell);body.append(tr);
     });
-
-    document.querySelectorAll('.order-summary strong').forEach(el => {
-      el.textContent = `Rs ${total.toLocaleString()}`;
-    });
+    if(!items.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='text-center py-5';td.textContent='Your cart is empty. Visit the shop to add furniture.';tr.append(td);body.append(tr);}
+    const strongs=document.querySelectorAll('.col-md-7 .row.mb-3 strong, .col-md-7 .row.mb-5 strong');
+    strongs.forEach(el=>el.textContent=money(total));
+    const checkout=document.querySelector("a[href='checkout.html'],button[onclick*='checkout.html']");
+    if(checkout){checkout.disabled=!items.length;checkout.classList.toggle('disabled',!items.length);checkout.setAttribute('aria-disabled',String(!items.length));}
+    const count=items.reduce((sum,x)=>sum+(parseInt(x.quantity,10)||0),0);
+    const badge=document.getElementById('cartCount');if(badge)badge.textContent=count;
   }
-
-  async function removeItem(productId) {
-    await fetch(`/api/cart/remove`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userId, productId })
-    });
-    loadCart();
-  }
-
-  document.addEventListener('DOMContentLoaded', loadCart);
+  document.addEventListener('click',e=>{
+    const remove=e.target.closest('[data-remove]');if(remove){writeCart(readCart().filter(x=>String(x.id)!==remove.dataset.remove));render();return;}
+    const btn=e.target.closest('[data-qty]');if(!btn||btn.dataset.qty==='set')return;
+    const items=readCart(),item=items.find(x=>String(x.id)===btn.dataset.id);if(!item)return;
+    const current=parseInt(item.quantity,10)||1;item.quantity=Math.max(1,Math.min(99,current+(btn.dataset.qty==='plus'?1:-1)));writeCart(items);render();
+  });
+  document.addEventListener('change',e=>{const input=e.target.closest('[data-qty="set"]');if(!input)return;const items=readCart(),item=items.find(x=>String(x.id)===input.dataset.id);if(!item)return;item.quantity=Math.max(1,Math.min(99,parseInt(input.value,10)||1));writeCart(items);render();});
+  document.addEventListener('DOMContentLoaded',render);render();
+})();
 </script>
 
 </body>
