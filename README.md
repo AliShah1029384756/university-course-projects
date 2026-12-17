@@ -52,6 +52,7 @@ Dedicated browser adaptations are being added one at a time after source inspect
 - [Student Management System](https://alishah1029384756.github.io/AliShah1029384756/demos/university-student-management/) · [case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-student-management.html)
 - [Discrete Project](https://alishah1029384756.github.io/AliShah1029384756/demos/university-discrete/) · [case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-discrete.html)
 - [ECommerce Database](https://alishah1029384756.github.io/AliShah1029384756/demos/university-ecommerce-database/) · [case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-ecommerce-database.html)
+- [Retail Management System](https://alishah1029384756.github.io/AliShah1029384756/demos/university-retail-management/) · [case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-retail-management.html)
 
 Browse the [complete portfolio demo gallery](https://alishah1029384756.github.io/AliShah1029384756/demos/) for the current published set.
 
