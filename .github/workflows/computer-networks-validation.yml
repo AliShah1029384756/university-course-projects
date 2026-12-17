@@ -1,0 +1,54 @@
+name: Computer Networks Chess Validation
+
+permissions:
+  contents: write
+
+on:
+  push:
+    paths:
+      - "Computer Networks/CN_proj/**"
+      - ".github/workflows/computer-networks-validation.yml"
+  pull_request:
+    paths:
+      - "Computer Networks/CN_proj/**"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Computer Networks/CN_proj
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: "Computer Networks/CN_proj/package-lock.json"
+      - name: Refresh lockfile
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Install dependencies
+        run: npm ci
+      - name: Apply non-breaking dependency fixes
+        run: npm audit fix || echo "Some advisories need major upgrades or manual review."
+      - name: Summarize dependency audit
+        run: |
+          npm audit --json > audit-report.json || true
+          node -e "const a=require('./audit-report.json'); console.log('Vulnerability totals:', a.metadata && a.metadata.vulnerabilities); for (const [name, v] of Object.entries(a.vulnerabilities || {})) if (v.severity === 'critical' || v.severity === 'high') console.log(v.severity.toUpperCase(), name, 'fixAvailable:', JSON.stringify(v.fixAvailable));"
+      - name: Run tests
+        run: npm test
+      - name: Check server and client scripts
+        run: npm run build
+      - name: Save updated dependency lockfile
+        if: success()
+        run: |
+          if ! git -C .. diff --quiet -- 'Computer Networks/CN_proj/package-lock.json'; then
+            git -C .. config user.name 'github-actions[bot]'
+            git -C .. config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git -C .. add -- 'Computer Networks/CN_proj/package-lock.json'
+            git -C .. commit -m 'chore: apply safe Computer Networks dependency updates'
+            git -C .. push
+          fi
