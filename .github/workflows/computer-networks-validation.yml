@@ -45,10 +45,10 @@ jobs:
       - name: Save updated dependency lockfile
         if: success()
         run: |
-          if ! git -C .. diff --quiet -- 'Computer Networks/CN_proj/package-lock.json'; then
-            git -C .. config user.name 'github-actions[bot]'
-            git -C .. config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git -C .. add -- 'Computer Networks/CN_proj/package-lock.json'
-            git -C .. commit -m 'chore: apply safe Computer Networks dependency updates'
-            git -C .. push
+          if ! git -C ../.. diff --quiet -- 'Computer Networks/CN_proj/package-lock.json'; then
+            git -C ../.. config user.name 'github-actions[bot]'
+            git -C ../.. config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git -C ../.. add -- 'Computer Networks/CN_proj/package-lock.json'
+            git -C ../.. commit -m 'chore: apply safe Computer Networks dependency updates'
+            git -C ../.. push
           fi
