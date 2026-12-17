@@ -94,7 +94,7 @@
         submitBtn.classList.add('is-loading');
         
         try {
-          const response = await fetch(''+(window.FURNI_API_URL||'http://localhost:3001')+'/api/forgot-password', {
+          const response = await fetch((window.FURNI_API_URL || 'http://localhost:3001') + '/api/forgot-password', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
