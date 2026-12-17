@@ -44,6 +44,10 @@ This repository preserves multi-semester coursework in a review-friendly format.
 | Probability Semester Project | Algorithms and Optimization | [Probability Semester Project](Probability%20Semester%20Project/) | Analytical and data-driven coursework |
 | Artificial Intelligence Project | AI / Documentation Coursework | [Artificial Intelligence Project](Artificial%20Intelligence%20Project/) | AI-related coursework artifact |
 
+## Interactive Browser Previews
+
+University coursework demos are being added individually. The first available preview is **[Banking System](https://alishah1029384756.github.io/AliShah1029384756/demos/university-banking/)**, with its [case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-banking.html). Browse the [complete portfolio demo gallery](https://alishah1029384756.github.io/AliShah1029384756/demos/) for the current published set.
+
 ## Domain Snapshot
 
 - Systems and OOP - foundational console and CRUD applications
