@@ -37,7 +37,11 @@ Optional frontend build-time variables:
 
 Both devices must be on a network that allows peer-to-peer WebRTC traffic. Firewall rules can block signaling or direct data connections.
 
-## Validation\n\nGitHub Actions validates dependency installation, the React test suite and the production build for changes in this project.\n\n## Available scripts
+## Validation
+
+GitHub Actions validates dependency installation, the React test suite and the production build for changes in this project.
+
+## Available scripts
 - `npm start` — start React development server (cross-platform).
 - `npm run start-server` — start the PeerJS signaling server.
 - `npm run dev` — run frontend and signaling server concurrently.
