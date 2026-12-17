@@ -5,16 +5,25 @@
 
 ## Overview
 
-Subject folder containing the Node.js-based implementation in `CN_proj`.
+A real-time multiplayer chess coursework project built with Node.js, Express, EJS, Socket.IO and chess.js.
 
-## Project Location
+## Project location
 
-- `CN_proj`
+- `CN_proj/` — source application, server, views, browser client and tests.
 
-## Quick Start
+## Quick start
 
 ```bash
 cd CN_proj
 npm install
 npm start
 ```
+
+The server defaults to port 3000. See the nested [project README](CN_proj/README.md) for tests, validation, networking setup, source repairs and limitations.
+
+## Interactive portfolio preview
+
+- [Open Computer Networks chess demo](https://alishah1029384756.github.io/AliShah1029384756/demos/university-computer-networks/)
+- [Case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-computer-networks.html)
+
+The browser preview is a local simulation, not a real multiplayer server.
