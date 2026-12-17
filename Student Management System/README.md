@@ -22,3 +22,9 @@ g++ final-1.cpp -o student-management
 ## Notes
 
 - Includes both implementation code and report artifacts from coursework.
+## Interactive Browser Preview
+
+- [Open Student Management System demo](https://alishah1029384756.github.io/AliShah1029384756/demos/university-student-management/)
+- [View portfolio case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-student-management.html)
+
+The preview uses fictional sample records and browser-local storage. It is not the original C++ executable and is not connected to a university database.
