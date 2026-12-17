@@ -340,7 +340,8 @@
   // Check if user is logged in and update auth button
   document.addEventListener('DOMContentLoaded', function() {
     const authButtonContainer = document.getElementById('auth-button-container');
-    let user = null;\n    try { user = JSON.parse(localStorage.getItem('user') || 'null'); } catch (error) { localStorage.removeItem('user'); }
+    let user = null;
+    try { user = JSON.parse(localStorage.getItem('user') || 'null'); } catch (error) { localStorage.removeItem('user'); }
     
     function updateAuthButton() {
       if (user) {
