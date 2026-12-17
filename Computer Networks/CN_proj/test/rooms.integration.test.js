@@ -1,10 +1,16 @@
 const test = require('node:test');
+const { after } = require('node:test');
 const assert = require('node:assert/strict');
 const { server, io } = require('../app');
 const { io: createClient } = require('socket.io-client');
 
 let baseUrl;
 const clients = [];
+
+after(async () => {
+  clients.forEach(client => client.disconnect());
+  if (server.listening) await new Promise(resolve => io.close(resolve));
+});
 
 function waitFor(socket, event, timeout = 2500) {
   return new Promise((resolve, reject) => {
@@ -75,5 +81,9 @@ test('room membership protects chat and spectator promotion keeps identity', asy
   spectator.emit('spectatorResponse', true, 'integration-room');
   const [newRole] = await promoted;
   assert.equal(newRole, 'b');
-  assert.equal(spectator.username, 'Casey');
+  const promotedChat = waitFor(alice, 'chatMessage');
+  spectator.emit('sendMessage', { roomName: 'integration-room', username: 'Spoofed', message: 'I joined the board' });
+  const [promotedMessage] = await promotedChat;
+  assert.equal(promotedMessage.username, 'Casey');
+  assert.equal(promotedMessage.role, 'Black');
 });
