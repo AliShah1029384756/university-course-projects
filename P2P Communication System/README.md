@@ -39,7 +39,7 @@ Both devices must be on a network that allows peer-to-peer WebRTC traffic. Firew
 
 ## Validation
 
-GitHub Actions validates dependency installation, the React test suite and the production build for changes in this project.
+GitHub Actions validates dependency installation, the React test suite and the production build for changes in this project. The current React source still reports ESLint warnings (unused legacy imports/state and hook dependency warnings); CI lets the build finish with those warnings visible rather than treating every existing warning as a fatal compile error.
 
 ## Available scripts
 - `npm start` — start React development server (cross-platform).
