@@ -13,7 +13,7 @@ Desktop e-commerce management coursework implemented with C# Windows Forms, .NET
 - Category form: list, add, update and delete categories.
 - Seller form: list, add, update and delete seller records.
 - Selling form: category-filtered product listing, cart line totals, bill creation, bill history and print preview.
-- Product form designer: product ID, name, quantity, price, category, CRUD controls and category filter/search UI.
+- Product form: product ID, name, quantity, price and category CRUD, product listing, category filter/search and refresh.
 
 ## Project File
 
@@ -26,10 +26,10 @@ Desktop e-commerce management coursework implemented with C# Windows Forms, .NET
 3. Configure a safe Oracle connection string outside source control.
 4. Build and run with the compatible .NET Framework and Oracle client/provider setup.
 
-## Archive limitation
+## Archive repair and remaining limitations
 
-The archived `Project/Project.csproj` references `Product_Form.cs`, but that code-behind file is not present in this folder. The product form's event logic therefore cannot be inspected, and the archived solution may not build as supplied. The Seller login handler also does not verify the entered password in the inspected code. The original source includes hard-coded database connection details; do not reuse or publish those credentials.
+The archive was missing `Project/Product_Form.cs` even though `Project.csproj` referenced it. A clearly labelled reconstructed code-behind has now been added. It restores the designer's product CRUD, category loading/filtering, grid selection and navigation handlers using the Product/Category columns referenced by the other archived forms. It is a compatibility repair, not recovered original author code, and has not been verified against a live Oracle schema. Set the `ORACLE_DB_CONNECTION` environment variable before using the reconstructed product form. Other archived forms still contain hard-coded database connection details; do not reuse or publish those credentials. The Seller login handler also does not verify the entered password in the inspected code.
 
 ## Interactive Browser Preview
 
-A [portfolio browser preview](https://alishah1029384756.github.io/AliShah1029384756/demos/university-ecommerce-database/) and [case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-ecommerce-database.html) are available. They use fictional data and local browser storage only; no Oracle database, C# runtime, real authentication or payments are connected. Product CRUD in the preview is illustrative because the original code-behind is missing.
+A [portfolio browser preview](https://alishah1029384756.github.io/AliShah1029384756/demos/university-ecommerce-database/) and [case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-ecommerce-database.html) are available. They use fictional data and local browser storage only; no Oracle database, C# runtime, real authentication or payments are connected. The browser preview remains a separate client-side adaptation; its CRUD is illustrative and does not execute the reconstructed C# code.
