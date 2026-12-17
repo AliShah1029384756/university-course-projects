@@ -1,84 +1,78 @@
-# ECommerce Website
+# Furni — ECommerce Website
 
 ![Course](https://img.shields.io/badge/Course-Web%20Development-0ea5e9)
-![Stack](https://img.shields.io/badge/Stack-Node.js%20Express%20MongoDB-16a34a)
+![Stack](https://img.shields.io/badge/Stack-Node.js%20%7C%20Express%20%7C%20MongoDB-16a34a)
 
-A full-stack coursework implementation of an e-commerce platform with static storefront pages and backend services for authentication and account recovery.
+A multi-page furniture storefront coursework project. The frontend contains Home, Shop, About, Services, Blog, Contact, Cart, Checkout and account-recovery pages. The Node.js/Express backend provides MongoDB-backed account registration, sign-in, profile and password-recovery endpoints.
 
-## Problem Statement
-
-Build an online shopping workflow that combines user-facing storefront pages with a backend capable of handling authentication, password reset, and core route handling.
-
-## Solution Overview
-
-The project uses a Node.js and Express backend with MongoDB integration, paired with a multi-page frontend for catalog browsing, cart flow, and checkout journey.
-
-## Features
-
-- Multi-page storefront experience (`index`, `shop`, `cart`, `checkout`)
-- Authentication flow (sign up, sign in, forgot password, reset password)
-- Backend API routing via Express server
-- Environment-based configuration for secure local setup
-
-## Tech Stack
-
-- Backend: Node.js, Express
+## Technology
+- Frontend: HTML, CSS, Bootstrap, vanilla JavaScript
+- Backend: Node.js, Express 5
 - Database: MongoDB with Mongoose
-- Frontend: HTML, CSS, JavaScript
+- Authentication: bcrypt password hashes and signed JWTs
+- Email: Nodemailer
+- Security middleware: Helmet, CORS allow-list and rate limiting
 
 ## Setup
 
-```bash
-npm install
-```
+1. Install a current Node.js LTS release and MongoDB.
+2. In this folder, run `npm install`.
+3. Copy `.env.example` to `.env`.
+4. Set `MONGODB_URI` to your MongoDB connection string.
+5. Generate a unique random `JWT_SECRET` with at least 32 characters. Do not use the example placeholder.
+6. Set `FRONTEND_ORIGIN` to the exact origin serving the frontend (for example `http://localhost:3000`).
+7. For password-reset emails, configure `EMAIL_USER`, `EMAIL_PASS`, `EMAIL_FROM` and `FRONTEND_URL`. Use an email-provider app password where required.
 
-Create `.env` from `.env.example` and set required values.
-
-## Usage
+Start the API:
 
 ```bash
 npm start
 ```
 
-Default backend port: `3001` (override with `PORT`).
+The API listens on port 3001 by default. Verify it at `GET /api/health`.
 
-## Project Structure
+Run the source syntax check:
 
-```text
-ECommerce Website/
-|- Server.js
-|- package.json
-|- .env.example
-|- index.html
-|- shop.html
-|- cart.html
-|- checkout.html
-|- signin.html
-|- signup.html
-|- forgot.html
-|- reset-password.html
-|- css/
-|- js/
-|- images/
+```bash
+npm test
 ```
 
-## Limitations
+## Implemented backend routes
+- `POST /api/signup` — validates required fields and matching passwords, hashes passwords, handles duplicate email and returns a success response.
+- `POST /api/signin` — checks the password hash and returns a short-lived JWT.
+- `POST /api/forgot-password` — creates a random, hashed, one-hour reset token and emails a configured frontend reset link.
+- `POST /api/reset-password` — validates and consumes the one-time token, then updates the stored password hash.
+- `GET /api/profile` — protected by Bearer JWT authentication.
+- `GET /api/health` — API health response.
 
-- Coursework scope focuses on core workflow over production-grade hardening.
-- Payment and deployment integrations are intentionally simplified.
+## Storefront and cart behaviour
+- The Shop page uses the browser's localStorage for its cart.
+- The Cart page now reads the same cart structure, supports quantity changes and item removal.
+- Checkout validates delivery details, stores a local order preview and clears the cart.
+- The Thank You page displays the latest local order confirmation.
+- Cart and order previews are browser-local only. They are not stored in MongoDB and do not create real shipments or payments.
 
-## Future Improvements
+## Source repairs made during review
+- Corrected the Linux case-sensitive npm entry point: `Server.js` is now the configured start file.
+- Repaired signup's missing success response and required-field validation.
+- Added duplicate-account handling and password length checks.
+- Removed the insecure fallback JWT secret; the server now refuses to start without a configured secret and MongoDB URI.
+- Stored password-reset token hashes and expiry in MongoDB, and made reset actually update the user's password.
+- Restricted CORS to configured frontend origins and tightened auth rate limits.
+- Fixed the homepage storage listener's reassignment of a constant.
+- Replaced the Cart page's placeholder `USER_ID` and nonexistent API calls with the cart data already written by the Shop page.
+- Connected checkout totals and local order confirmation to the same cart.
 
-- Add role-based admin panel for product management.
-- Add order tracking and invoice export.
-- Add automated tests for auth and cart routes.
+## Remaining limitations
+- The catalogue is static HTML; there is no product/inventory database or server-side cart/order API.
+- Checkout is a local demonstration workflow. Payment provider integration, order persistence, shipping and order tracking are not implemented.
+- Password recovery requires working SMTP/email credentials and a correct `FRONTEND_URL`.
+- The API has not been tested against a live MongoDB instance or real SMTP account in this environment. Run integration tests before relying on it.
+- JWTs are stored by the existing frontend in localStorage; production deployment should consider secure, HttpOnly cookie-based sessions and a full CSRF/XSS review.
+- This is academic coursework, not a production-ready commerce platform.
 
-## License
+## Interactive portfolio preview
+- [Open Furni browser demo](https://alishah1029384756.github.io/AliShah1029384756/demos/university-ecommerce-website/)
+- [Portfolio case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-ecommerce-website.html)
 
-Currently portfolio and coursework use. Add an explicit LICENSE file for open reuse.
-
-## Contact
-
-- Maintainer: Syed Muhammad Ali Naqvi
-- GitHub: https://github.com/AliShah1029384756
-- LinkedIn: https://linkedin.com/in/ali-naqvi-1a9576331
+The portfolio preview is an independent client-side adaptation using fictional sample data. It does not connect to the MongoDB backend, send emails, authenticate real accounts, or process payments.
