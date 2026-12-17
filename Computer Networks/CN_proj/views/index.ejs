@@ -240,12 +240,18 @@
         <input
           id="username"
           type="text"
+          minlength="2"
+          maxlength="24"
+          autocomplete="nickname"
           placeholder="Username"
           class="form-input mb-4 mt-4 py-2 px-3 rounded-lg border border-gray-300 focus:outline-none focus:border-blue-500"
         />
         <input
           id="roomName"
           type="text"
+          minlength="3"
+          maxlength="32"
+          autocomplete="off"
           placeholder="Room Name"
           class="form-input mb-4 py-2 px-3 rounded-lg border border-gray-300 focus:outline-none focus:border-blue-500"
         />
@@ -283,6 +289,7 @@
             <input
               id="chatInput"
               type="text"
+              maxlength="500"
               placeholder="Type your message..."
               autocomplete="off"
             />
