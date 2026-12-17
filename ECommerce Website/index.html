@@ -340,7 +340,7 @@
   // Check if user is logged in and update auth button
   document.addEventListener('DOMContentLoaded', function() {
     const authButtonContainer = document.getElementById('auth-button-container');
-    const user = JSON.parse(localStorage.getItem('user'));
+    let user = null;\n    try { user = JSON.parse(localStorage.getItem('user') || 'null'); } catch (error) { localStorage.removeItem('user'); }
     
     function updateAuthButton() {
       if (user) {
@@ -382,7 +382,7 @@
     // Listen for storage changes (in case user logs in/out from another tab)
     window.addEventListener('storage', function(event) {
       if (event.key === 'user') {
-        user = event.newValue ? JSON.parse(event.newValue) : null;
+        try { user = event.newValue ? JSON.parse(event.newValue) : null; } catch (error) { user = null; }
         updateAuthButton();
       }
     });
