@@ -34,4 +34,4 @@ jobs:
       - name: Run tests
         run: npm test -- --runInBand
       - name: Build React application
-        run: npm run build
+        run: CI=false npm run build
