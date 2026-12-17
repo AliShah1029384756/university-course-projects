@@ -1,0 +1,33 @@
+name: P2P Communication System Validation
+
+on:
+  push:
+    paths:
+      - "P2P Communication System/**"
+      - ".github/workflows/p2p-validation.yml"
+  pull_request:
+    paths:
+      - "P2P Communication System/**"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: P2P Communication System
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: "P2P Communication System/package-lock.json"
+      - name: Install dependencies
+        run: npm ci
+      - name: Run tests
+        run: npm test -- --runInBand
+      - name: Build React application
+        run: npm run build
