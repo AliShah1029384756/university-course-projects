@@ -1,132 +1,83 @@
 # P2P Communication System
 
-Peer-to-peer communication platform built with React and Node.js for LAN-based messaging and file sharing workflows.
+A React and Node.js coursework application for LAN peer discovery, group messaging and direct file sharing. The signaling service uses Express and PeerJS; peer data connections carry chat messages and chunked file transfers.
 
-## Problem Statement
-
-Enable direct communication and file sharing between peers in local networks with a practical signaling workflow and developer-friendly setup.
-
-## Solution Overview
-
-The project combines a React frontend with an Express + PeerJS signaling server. Peers discover each other through signaling and then exchange communication/data directly.
-
-## Features
-
-- Real-time peer communication over LAN
-- Peer-to-peer file sharing workflow
-- Signaling server for peer connection setup
-- Optional Electron entry point
-
-## Tech Stack
-
+## Technology
 - Frontend: React 18, styled-components, react-icons
-- Peer-to-peer: peerjs
-- Backend: Node.js, Express, peer (ExpressPeerServer), cors
-- Optional desktop shell: Electron (`main.js`)
+- Peer connections: PeerJS / WebRTC data connections
+- Signaling: Node.js, Express, PeerJS server
+- Local file persistence: IndexedDB
+- Optional desktop shell source: Electron entry point (`main.js`)
 
-## Project Structure
-
-```text
-P2P Communication System/
-|- src/                 # Frontend React source
-|- public/              # Static frontend assets
-|- server.js            # Express + PeerJS signaling server
-|- main.js              # Electron entry point
-|- package.json
-|- package-lock.json
-```
-
-## Prerequisites
-
-- Node.js 18+ recommended
-- npm 9+ recommended
-
-## Installation
-
-From the project directory:
-
-```bash
-npm install
-```
-
-## Running the App
-
-### Development (recommended)
-
-Runs React (3000) and signaling server (3001):
+## Setup
+1. Install Node.js 18+ and npm 9+.
+2. From this folder, run `npm install`.
+3. Start the React frontend and signaling server together:
 
 ```bash
 npm run dev
 ```
 
-### Frontend only
+The React app uses port 3000 by default. The PeerJS signaling server uses port 3001 by default. You can change the signaling port with `PEER_PORT`.
 
-```bash
-npm start
-```
+## LAN setup
+The React client now derives the PeerJS host from the page hostname by default, so peers opening the app through the host computer's LAN IP target that same host for signaling.
 
-### Signaling server only
+To expose the React dev server to other devices on the LAN:
 
-```bash
-npm run start-server
-```
+- macOS/Linux: `HOST=0.0.0.0 npm run dev`
+- Windows PowerShell: `$env:HOST='0.0.0.0'; npm run dev`
 
-### Production build + server
+The signaling server listens on `0.0.0.0` and prints non-loopback IPv4 addresses. The default CORS policy accepts localhost and private IPv4 frontend origins on port 3000. For a different frontend origin, set `FRONTEND_ORIGINS` to a comma-separated allow-list before starting the server.
 
-```bash
-npm run build
-npm run deploy
-```
+Optional frontend build-time variables:
+- `REACT_APP_PEER_HOST` — override the hostname used by PeerJS.
+- `REACT_APP_PEER_PORT` — override the PeerJS signaling port (default 3001).
+- `REACT_APP_PEER_SECURE=true` — use secure WebSocket signaling when the server is deployed behind a matching HTTPS/WSS reverse proxy.
 
-## Network Endpoints
+Both devices must be on a network that allows peer-to-peer WebRTC traffic. Firewall rules can block signaling or direct data connections.
 
-- React app: `http://localhost:3000`
-- Signaling server: `http://localhost:3001`
-- PeerJS endpoint: `http://localhost:3001/peerjs/myapp`
-- Health check: `http://localhost:3001/health`
+## Available scripts
+- `npm start` — start React development server (cross-platform).
+- `npm run start-server` — start the PeerJS signaling server.
+- `npm run dev` — run frontend and signaling server concurrently.
+- `npm run build` — create the React production build.
+- `npm test` — run the React test suite once.
+- `npm run deploy` — build the frontend and start the signaling server.
 
-The server logs all available local IPv4 addresses so peers on the same network can connect.
+## Core workflows
+- Discover peers connected to the same signaling server.
+- Connect peers for group chat.
+- Select a folder and publish its file list to connected peers.
+- Request a file from a peer and receive it in chunks.
+- Download received files.
+- Save selected files in a browser-selected folder where supported.
+- Keep local file records in IndexedDB.
 
-## Available Scripts
+## Source repairs made during review
+- Fixed the IndexedDB initialization bug that deleted the existing `p2p-files` database on each initialization. Existing local file records are now preserved across page reloads.
+- Changed PeerJS from hard-coded `localhost` to the current page hostname by default, with build-time host/port overrides.
+- Made the signaling server port configurable and LAN-aware, added a private-LAN CORS policy, disabled verbose PeerJS debug logs and removed the unrestricted preflight handler.
+- Added a 100MB file-size limit, validated incoming transfer metadata/chunk indexes/chunk lengths, ignored duplicate chunks and verified final assembled size.
+- Changed sender status so it no longer claims confirmed delivery when the current protocol has no receiver acknowledgement.
+- Bounded the in-memory message de-duplication set.
+- Disabled Electron Node integration and enabled context isolation and sandboxing. The React renderer does not use the previous direct filesystem IPC handlers.
+- Replaced the hard-coded encryption key helper with a passphrase-derived AES-GCM helper. This helper is not yet integrated into the chat protocol.
+- Fixed a peer-file hook function so it returns the file list it loads.
+- Removed a package self-dependency, fixed the Windows-only React start command and made tests run once in CI.
 
-- `npm start`: Start React development server on port 3000.
-- `npm run start-server`: Start Express + PeerJS server on port 3001.
-- `npm run dev`: Run both frontend and backend concurrently.
-- `npm run build`: Build production frontend assets.
-- `npm test`: Run tests in watch mode.
-- `npm run deploy`: Build and start server for production.
+## Security and remaining limitations
+- Peer discovery is still enabled and there is no peer authentication or identity verification. Use only on a trusted LAN; anyone who can reach the signaling server may be able to discover peers.
+- The chat and file-transfer UI does not currently integrate the AES-GCM helper. Do not describe the application as end-to-end encrypted.
+- File transfer has no receiver acknowledgement, resume support or reliable retry protocol in the active App flow. The sender status explicitly says delivery is not confirmed.
+- The 100MB limit is a safety ceiling, not a guarantee that every browser/device can transfer a file of that size.
+- Cross-network use may require correctly configured STUN/TURN services and secure signaling. Those are not configured by default.
+- Electron is an optional source entry point; Electron itself is not included as a package dependency. Its renderer is now sandboxed and does not expose Node APIs.
+- Browser folder access depends on File System Access API support and user permission.
+- A two-device LAN integration test, production build and real Electron packaging were not run during this source review.
 
-## How File Sharing Works (High Level)
+## Interactive portfolio preview
+- [Open P2P Communication System demo](https://alishah1029384756.github.io/AliShah1029384756/demos/university-p2p-communication/)
+- [Portfolio case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-p2p-communication.html)
 
-1. A peer requests file metadata from connected peers.
-2. Peers respond with available file lists.
-3. A selected file is requested from a specific peer.
-4. File data is transferred over peer connections and downloaded locally.
-
-## Notes
-
-- Designed primarily for same-network / LAN usage
-- Ensure ports `3000` and `3001` are available
-- Allow local Node.js/browser traffic if firewall blocks peer communication
-
-## Limitations
-
-- Optimized primarily for same-network usage.
-- Security hardening and identity verification are minimal in coursework mode.
-
-## Future Improvements
-
-- Add authentication and peer identity verification.
-- Add transfer progress UI for large files.
-- Add resumable chunked transfer retries.
-- Add end-to-end encryption for all payloads by default.
-
-## License
-
-Currently portfolio and coursework use. Add an explicit LICENSE file for open reuse.
-
-## Contact
-
-- Maintainer: Syed Muhammad Ali Naqvi
-- GitHub: https://github.com/AliShah1029384756
-- LinkedIn: https://linkedin.com/in/ali-naqvi-1a9576331
+The portfolio preview is an illustrative browser simulation. It does not create real WebRTC connections or transfer files between devices.
