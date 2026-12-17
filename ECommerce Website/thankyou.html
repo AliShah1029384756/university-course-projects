@@ -82,6 +82,7 @@
           </span>
           <h2 class="display-3 text-black">Thank you!</h2>
           <p class="lead mb-5">Your order was placed successfully.</p>
+          <div id="orderConfirmation" class="alert alert-light border mt-3" aria-live="polite"></div>
           <p><a href="shop.html" class="btn btn-sm btn-outline-black">Back to shop</a></p>
         </div>
       </div>
@@ -196,6 +197,17 @@
 		<script src="js/bootstrap.bundle.min.js"></script>
 		<script src="js/tiny-slider.js"></script>
 		<script src="js/custom.js"></script>
-	</body>
+	<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const target=document.getElementById('orderConfirmation');if(!target)return;
+ let order=null;try{order=JSON.parse(localStorage.getItem('furni-last-order')||'null')}catch(e){}
+ if(!order){target.textContent='No recent browser-demo order was found.';return;}
+ const title=document.createElement('strong');title.textContent='Demo order '+order.id;
+ const detail=document.createElement('p');detail.className='mb-1';detail.textContent='Total: Rs '+Number(order.total||0).toLocaleString('en-PK')+' · Payment: '+(order.payment||'Cash on Delivery');
+ const note=document.createElement('small');note.textContent='This order is saved only in this browser. No payment or real shipment was created.';
+ target.replaceChildren(title,detail,note);
+});
+</script>
+</body>
 
 </html>
