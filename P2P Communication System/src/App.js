@@ -1123,6 +1123,10 @@ function App() {
                 if (entry.kind === 'file' && entry.name === data.fileName) {
                     console.log('Found requested file:', data.fileName);
                     const file = await entry.getFile();
+                    if (file.size > MAX_FILE_SIZE) {
+                        conn.send({ type: 'file-error', fileId: data.fileId, error: 'File exceeds the 100MB transfer limit' });
+                        return;
+                    }
                     const arrayBuffer = await file.arrayBuffer();
 
                     // Get the file connection for this peer
@@ -1248,6 +1252,7 @@ function App() {
         if (!data.messageId || sentMessages.has(data.messageId)) return;
         
         sentMessages.add(data.messageId);
+        if (sentMessages.size > 5000) sentMessages.delete(sentMessages.values().next().value);
         
         setMessages(prev => [...prev, {
             id: data.messageId,
