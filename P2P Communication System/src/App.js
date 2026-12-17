@@ -25,6 +25,7 @@ const INITIAL_CHECK_DELAY = 10000;         // 10 seconds
 const CONNECTION_RETRY_DELAY = 5000;       // 5 seconds
 const PEER_FILE_REQUEST_DELAY = 15000;     // 15 seconds
 const CHUNK_SIZE = 32768;                  // 32KB chunks
+const MAX_FILE_SIZE = 100 * 1024 * 1024;    // 100MB transfer safety limit
 
 // Helper functions
 const formatFileSize = (bytes) => {
@@ -590,10 +591,11 @@ function App() {
     // Initialize peer connection
     useEffect(() => {
         const peer = new Peer(undefined, {
-            host: 'localhost',
-            port: 3001,
+            host: process.env.REACT_APP_PEER_HOST || window.location.hostname || 'localhost',
+            port: Number(process.env.REACT_APP_PEER_PORT || 3001),
             path: '/peerjs/myapp',
-            debug: 2,
+            secure: process.env.REACT_APP_PEER_SECURE === 'true',
+            debug: 0,
         });
 
         peer.on('open', (id) => {
@@ -769,8 +771,8 @@ function App() {
 
     // Update sendFile function to handle large files better
     const sendFile = async (file, fileId) => {
-        if (!file || isFileTransferInProgress) {
-            console.error('File transfer blocked - transfer in progress or no file');
+        if (!file || file.size > MAX_FILE_SIZE || isFileTransferInProgress) {
+            console.error('File transfer blocked - transfer in progress, no file, or file exceeds 100MB');
             return;
         }
 
@@ -815,7 +817,7 @@ function App() {
             let lastProgressUpdate = 0;
             const PROGRESS_UPDATE_INTERVAL = 500; // Update UI every 500ms
 
-            await Promise.all(peers.map(async (conn) => {
+            const peerResults = await Promise.all(peers.map(async (conn) => {
                 if (!conn.open) return false;
 
                 try {
@@ -870,11 +872,13 @@ function App() {
                     return false;
                 }
             }));
+            const successfulPeers = peerResults.filter(Boolean).length;
+            if (successfulPeers === 0) throw new Error('The file could not be sent to any connected peer.');
 
             setMessages(prev => prev.map(msg => 
                 msg.id === fileId ? {
                     ...msg,
-                    status: 'Transfer completed'
+                    status: `Sent to ${successfulPeers}/${peers.length} peer(s) · delivery not confirmed`
                 } : msg
             ));
 
@@ -1862,6 +1866,11 @@ function App() {
     const handleFileSelect = async (event) => {
         const file = event.target.files[0];
         if (!file) return;
+        if (file.size > MAX_FILE_SIZE) {
+            window.alert('Files larger than 100MB are not supported.');
+            event.target.value = '';
+            return;
+        }
 
         const fileId = `file-${Date.now()}`;
 
@@ -1972,6 +1981,12 @@ function App() {
             switch (data.type) {
                 case FILE_TYPES.START:
                     console.log('Starting file reception:', data.fileName);
+                    if (typeof data.fileName !== 'string' || !data.fileName ||
+                        !Number.isSafeInteger(data.fileSize) || data.fileSize < 0 || data.fileSize > MAX_FILE_SIZE ||
+                        !Number.isInteger(data.totalChunks) || data.totalChunks !== Math.ceil(data.fileSize / CHUNK_SIZE)) {
+                        console.warn('Rejected invalid file transfer metadata from:', conn.peer);
+                        return;
+                    }
                     fileName = data.fileName;
                     fileSize = data.fileSize;
                     totalChunks = data.totalChunks;
@@ -1979,8 +1994,13 @@ function App() {
                     break;
 
                 case FILE_TYPES.CHUNK:
-                    if (!fileName) return;
-                    receivedChunks.set(data.chunkIndex, new Uint8Array(data.data));
+                    if (!fileName || !Number.isInteger(data.chunkIndex) || data.chunkIndex < 0 || data.chunkIndex >= totalChunks) return;
+                    const chunkSource = data.data;
+                    if (!(chunkSource instanceof ArrayBuffer) && !ArrayBuffer.isView(chunkSource)) return;
+                    const chunkLength = chunkSource.byteLength;
+                    const expectedLength = data.chunkIndex === totalChunks - 1 ? fileSize - CHUNK_SIZE * (totalChunks - 1) : CHUNK_SIZE;
+                    if (chunkLength !== expectedLength || chunkLength > CHUNK_SIZE) return;
+                    if (!receivedChunks.has(data.chunkIndex)) receivedChunks.set(data.chunkIndex, new Uint8Array(chunkSource));
                     
                     // Update progress
                     const progress = Math.round(receivedChunks.size * 100 / totalChunks);
@@ -1993,7 +2013,7 @@ function App() {
                     break;
 
                 case FILE_TYPES.END:
-                    if (!fileName || receivedChunks.size !== totalChunks) return;
+                    if (fileName === null || receivedChunks.size !== totalChunks) return;
 
                     // Combine chunks
                     const chunks = Array.from(receivedChunks.values());
@@ -2005,6 +2025,11 @@ function App() {
                         offset += chunk.length;
                     });
 
+                    if (totalLength !== fileSize) {
+                        setMessages(prev => prev.map(msg => msg.id === data.fileId ? { ...msg, status: 'Incomplete or invalid file received' } : msg));
+                        fileName = null; fileSize = 0; receivedChunks = new Map(); totalChunks = 0;
+                        return;
+                    }
                     // Create file blob
                     const fileBlob = new Blob([combinedArray]);
                     handleFileReceive(data.fileId, fileName, fileSize, conn.peer, fileBlob);
