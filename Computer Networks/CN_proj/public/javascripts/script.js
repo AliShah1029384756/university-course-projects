@@ -26,7 +26,6 @@ createRoomButton.addEventListener("click", () => {
   username = usernameInput.value.trim();
   if (roomName && username) {
     socket.emit("createRoom", { roomName, username });
-    currentRoom = null;
   }
 });
 
@@ -256,6 +255,11 @@ renderBoard();
 socket.on("invalidMove", () => {
   messageElement.textContent = "That move is not valid for your turn.";
   setTimeout(() => { if (messageElement.textContent === "That move is not valid for your turn.") messageElement.textContent = ""; }, 2500);
+});
+socket.on("disconnect", () => {
+  currentRoom = null;
+  playerRole = null;
+  messageElement.textContent = "Disconnected from the game server. Rejoin your room after reconnecting.";
 });
 socket.on("connect_error", () => {
   messageElement.textContent = "Could not connect to the game server. Check that the server is running.";
