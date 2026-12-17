@@ -70,6 +70,10 @@ GitHub Actions validates dependency installation, the React test suite and the p
 - Fixed a peer-file hook function so it returns the file list it loads.
 - Removed a package self-dependency, fixed the Windows-only React start command and made tests run once in CI.
 
+## Dependency audit status
+
+The automated CI run applied non-breaking npm audit fixes and updated the lockfile. The resulting audit reports 66 advisories: 4 low, 47 moderate, 15 high and 0 critical. Most remaining high findings are tied to the legacy Create React App / `react-scripts` toolchain and require a major build-tool migration rather than a safe lockfile-only patch. Do not treat the dependency tree as fully vulnerability-free.
+
 ## Security and remaining limitations
 - Peer discovery is still enabled and there is no peer authentication or identity verification. Use only on a trusted LAN; anyone who can reach the signaling server may be able to discover peers.
 - The chat and file-transfer UI does not currently integrate the AES-GCM helper. Do not describe the application as end-to-end encrypted.
