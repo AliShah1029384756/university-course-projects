@@ -155,6 +155,14 @@ Before final submission:
   - Shopkeeper product operations
   - Customer cart and checkout flow
 
+## Interactive Browser Preview
+
+- **[Open Inventory Management System demo](https://alishah1029384756.github.io/AliShah1029384756/demos/university-inventory/)**
+- **[Read portfolio case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-inventory.html)**
+- [Browse all university project demos](https://alishah1029384756.github.io/AliShah1029384756/demos/)
+
+> Browser preview uses fictional data and local in-memory state. It does not execute the original C++ application or secure authentication.
+
 ## Notes
 
 - The active IMS flow is implemented through `IMS.h`, `IMS.cpp`, and the current `main` in `MyForm.cpp`.
