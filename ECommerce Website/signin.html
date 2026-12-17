@@ -81,7 +81,7 @@
     submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Signing in...';
     
     try {
-      const response = await fetch('http://localhost:3001/api/signin', {
+      const response = await fetch(''+(window.FURNI_API_URL||'http://localhost:3001')+'/api/signin', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
