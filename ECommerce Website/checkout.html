@@ -242,7 +242,7 @@
                 </div>
 
                 <div class="form-group">
-                  <button class="btn btn-black btn-lg py-3 btn-block" onclick="window.location='thankyou.html'">Complete Order</button>
+                  <button id="completeOrderButton" type="button" class="btn btn-black btn-lg py-3 btn-block">Complete Order</button>
                 </div>
               </div>
             </div>
@@ -357,5 +357,31 @@
   <script src="js/bootstrap.bundle.min.js"></script>
   <script src="js/tiny-slider.js"></script>
   <script src="js/custom.js"></script>
+<script>
+(function(){
+ const KEY='cart',ORDERS='furni-orders',money=n=>'Rs '+Number(n||0).toLocaleString('en-PK');
+ function cart(){try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}
+ function render(){
+  const body=document.querySelector('.site-block-order-table tbody');if(!body)return;
+  const items=cart();body.replaceChildren();let total=0;
+  items.forEach(item=>{const qty=Math.max(1,parseInt(item.quantity,10)||1),price=Number(item.price)||0,line=price*qty;total+=line;const tr=document.createElement('tr'),name=document.createElement('td'),amount=document.createElement('td');name.textContent=(item.name||'Product')+' × '+qty;amount.textContent=money(line);tr.append(name,amount);body.append(tr);});
+  [['Subtotal',total],['Order Total',total]].forEach(([label,value])=>{const tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td'),x=document.createElement('strong'),y=document.createElement('strong');x.textContent=label;y.textContent=money(value);a.append(x);b.append(y);tr.append(a,b);body.append(tr);});
+  const button=document.getElementById('completeOrderButton');if(button)button.disabled=!items.length;
+  if(!items.length&&!document.getElementById('emptyCartNote')){const note=document.createElement('p');note.id='emptyCartNote';note.className='alert alert-warning';note.textContent='Your cart is empty. Please return to the shop before checkout.';body.parentElement.before(note);}
+ }
+ document.getElementById('completeOrderButton')?.addEventListener('click',()=>{
+  const items=cart();if(!items.length){alert('Your cart is empty.');return;}
+  const required=['c_fname','c_lname','c_address','c_state_country','c_postal_zip','c_email_address','c_phone'];
+  for(const id of required){const field=document.getElementById(id);if(!field||!field.value.trim()){field?.focus();alert('Please complete all required delivery details.');return;}}
+  const email=document.getElementById('c_email_address').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('c_email_address').focus();alert('Please enter a valid email address.');return;}
+  if(document.getElementById('c_country').value==='1'){alert('Please select your country.');return;}
+  const total=items.reduce((sum,x)=>sum+(Number(x.price)||0)*(parseInt(x.quantity,10)||1),0);
+  const order={id:'FUR-'+Date.now(),createdAt:new Date().toISOString(),items,total,customer:{firstName:document.getElementById('c_fname').value.trim(),lastName:document.getElementById('c_lname').value.trim(),email,phone:document.getElementById('c_phone').value.trim(),address:document.getElementById('c_address').value.trim(),city:document.getElementById('c_state_country').value.trim(),postalCode:document.getElementById('c_postal_zip').value.trim(),country:document.getElementById('c_country').selectedOptions[0].text},payment:'Cash on Delivery'};
+  let orders=[];try{orders=JSON.parse(localStorage.getItem(ORDERS)||'[]');if(!Array.isArray(orders))orders=[];}catch(e){}
+  orders.push(order);localStorage.setItem(ORDERS,JSON.stringify(orders));localStorage.setItem('furni-last-order',JSON.stringify(order));localStorage.removeItem(KEY);window.location.href='thankyou.html';
+ });
+ render();
+})();
+</script>
 </body>
 </html>
