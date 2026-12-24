@@ -19,7 +19,7 @@ namespace Project
             string connectionString = System.Environment.GetEnvironmentVariable("ORACLE_CONNECTION_STRING");
             if (string.IsNullOrWhiteSpace(connectionString))
                 throw new InvalidOperationException(
-                    "Set the ORACLE_DB_CONNECTION environment variable to your Oracle connection string.");
+                    "Set the ORACLE_CONNECTION_STRING environment variable to your Oracle connection string.");
             return new OracleConnection(connectionString);
         }
 
