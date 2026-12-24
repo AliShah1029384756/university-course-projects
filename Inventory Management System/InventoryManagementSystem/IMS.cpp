@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cstdlib>
 #include <ctime>
 #include <fstream>
 #include <iomanip>
@@ -908,8 +909,11 @@ void IMS::adminMenu() {
     string u = promptLine("Username: ");
     string p = promptLine("Password: ");
 
-    if (!(u == "admin" && p == "admin")) {
-        cout << "Invalid admin credentials.\n";
+    const char* configuredAdminUser = std::getenv("IMS_ADMIN_USERNAME");
+    const char* configuredAdminPassword = std::getenv("IMS_ADMIN_PASSWORD");
+    if (configuredAdminUser == nullptr || configuredAdminPassword == nullptr ||
+        u != configuredAdminUser || p != configuredAdminPassword) {
+        cout << "Admin credentials are not configured or are invalid. Set IMS_ADMIN_USERNAME and IMS_ADMIN_PASSWORD for this local coursework run.\n";
         return;
     }
 
