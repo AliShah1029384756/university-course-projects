@@ -28,8 +28,13 @@ Desktop e-commerce management coursework implemented with C# Windows Forms, .NET
 
 ## Archive repair and remaining limitations
 
-The archive was missing `Project/Product_Form.cs` even though `Project.csproj` referenced it. A clearly labelled reconstructed code-behind has now been added. It restores the designer's product CRUD, category loading/filtering, grid selection and navigation handlers using the Product/Category columns referenced by the other archived forms. It is a compatibility repair, not recovered original author code, and has not been verified against a live Oracle schema. Set the `ORACLE_DB_CONNECTION` environment variable before using the reconstructed product form. Other archived forms still contain hard-coded database connection details; do not reuse or publish those credentials. The Seller login handler also does not verify the entered password in the inspected code.
+The archive was missing `Project/Product_Form.cs` even though `Project.csproj` referenced it. A clearly labelled reconstructed code-behind has now been added. It restores the designer's product CRUD, category loading/filtering, grid selection and navigation handlers using the Product/Category columns referenced by the other archived forms. It is a compatibility repair, not recovered original author code, and has not been verified against a live Oracle schema. Set the `ORACLE_CONNECTION_STRING` environment variable before running the application. The connection string must point to a disposable local coursework database. The Seller login handler's password verification and the fixed Admin login remain coursework limitations; do not use this app as production authentication software.
 
 ## Interactive Browser Preview
 
 A [portfolio browser preview](https://alishah1029384756.github.io/AliShah1029384756/demos/university-ecommerce-database/) and [case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-ecommerce-database.html) are available. They use fictional data and local browser storage only; no Oracle database, C# runtime, real authentication or payments are connected. The browser preview remains a separate client-side adaptation; its CRUD is illustrative and does not execute the reconstructed C# code.
+
+
+## Database configuration and security boundary
+
+The source no longer contains a usable Oracle username/password. Set `ORACLE_CONNECTION_STRING` in the local process environment before running. Do not commit credentials or use production database access. The `App.config` connection-string value is a placeholder only. Treat any previously committed credential as exposed and rotate/revoke it if it was ever valid outside an isolated local test database.
