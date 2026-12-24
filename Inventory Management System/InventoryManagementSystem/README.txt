@@ -10,7 +10,7 @@ Project Type:
 
 Implemented Modules:
 1. Administrator Module
-- Sign in (admin/admin)
+- Sign in using `IMS_ADMIN_USERNAME` and `IMS_ADMIN_PASSWORD` environment variables
 - Add/Edit/Delete Shopkeeper
 - Add/Edit/Delete Customer
 - Add/Edit/Delete Product
@@ -47,11 +47,12 @@ Sequence to Run Program:
 4. Run project.
 5. Use main menu to access Admin, Shopkeeper, Customer modules.
 
-Default Admin Credentials:
-- Username: admin
-- Password: admin
+Admin credentials are supplied locally through `IMS_ADMIN_USERNAME` and `IMS_ADMIN_PASSWORD`; no default credential is provided.
 
 Notes:
 - Replace roll number placeholders before final submission.
 - Usernames are kept unique across Shopkeeper and Customer records.
 - Product quantity 0 is treated as out of stock.
+
+
+Security: administrator credentials must be configured locally through environment variables. This is coursework code, not production authentication.
