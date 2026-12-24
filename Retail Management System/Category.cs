@@ -20,7 +20,7 @@ namespace Project
             InitializeComponent();
         }
 
-        OracleConnection con = new OracleConnection(@"DATA SOURCE = localhost:1521/XE; USER ID=shayan;PASSWORD=system;");
+        OracleConnection con = new OracleConnection(System.Environment.GetEnvironmentVariable("ORACLE_CONNECTION_STRING") ?? throw new System.InvalidOperationException("Set ORACLE_CONNECTION_STRING before running this coursework app."));
 
         private void maskedTextBox3_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
         {
