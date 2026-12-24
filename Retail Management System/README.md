@@ -43,4 +43,4 @@ The browser preview uses fictional sample records and localStorage. It does not 
 
 ## Database configuration and security boundary
 
-Set `ORACLE_CONNECTION_STRING` in the local process environment before running the coursework app, using a disposable local database. Never commit real credentials or connect this coursework application to production data. The checked-in `App.config` value is a placeholder only. The fixed Admin login and Seller password verification limitations remain; this application is not production-ready authentication software.
+Set `ORACLE_CONNECTION_STRING` in the local process environment before running the coursework app, using a disposable local database. Never commit real credentials or connect this coursework application to production data. The checked-in `App.config` value is a placeholder only. The Admin login reads local `COURSEWORK_ADMIN_USERNAME` and `COURSEWORK_ADMIN_PASSWORD` values; Seller login checks both username and password, but passwords are still handled in plain text. This remains coursework-only and is not production-ready authentication software.
