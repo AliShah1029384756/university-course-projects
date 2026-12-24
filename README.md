@@ -38,7 +38,7 @@ This repository preserves multi-semester coursework in a review-friendly format.
 | Computer Networks | Networking and Real-Time | [Computer Networks](Computer%20Networks/) | Socket and protocol-oriented work |
 | Chess Game | Networking and Real-Time | [Chess Game](Chess%20Game/) | Interactive real-time application |
 | Compiler Project | Compiler and Low-Level | [Compiler Project](Compiler%20Project/) | Parsing, compilation, and language tooling |
-| Snake Game | Compiler and Low-Level | [Snake Game](Snake%20Game/) | Low-level or systems-style coursework implementation |
+| Snake Game (third-party source) | Compiler and Low-Level archive | [Snake Game](Snake%20Game/) | Attributed x86 Assembly reference source; not owner-authored coursework evidence |
 | Operations Research | Algorithms and Optimization | [Operations Research](Operations%20Research/) | Optimization and analysis work |
 | Bus Schedule Optimizer | Algorithms and Optimization | [Bus Schedule Optimizer](Bus%20Schedule%20Optimizer/) | Scheduling and route optimization |
 | Probability Semester Project | Algorithms and Optimization | [Probability Semester Project](Probability%20Semester%20Project/) | Analytical and data-driven coursework |
