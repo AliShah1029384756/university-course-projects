@@ -28,7 +28,7 @@ A C# Windows Forms retail management application using Oracle Managed Data Acces
 5. Build and test against a disposable database first.
 
 ## Important source cautions
-- Multiple forms contain hard-coded Oracle connection credentials. They are not repeated here; rotate any credentials that were ever used outside a local test environment.
+- Oracle connection strings are now read from the local `ORACLE_CONNECTION_STRING` environment variable; the checked-in `App.config` value is a placeholder. Treat any previously committed credential as exposed and rotate/revoke it if it was ever valid outside an isolated local test database.
 - The inspected Seller login handler checks whether the seller name exists but does not validate the entered password. The Admin login also uses hard-coded credentials. This is academic code, not production authentication.
 - Some handlers have inconsistent Oracle parameter names and connection cleanup; database behaviour needs runtime validation and repair before real use.
 - The folder includes an HTML/CSS/JS scaffold labelled EduConnect. It is unrelated legacy material and is not a Retail Management System implementation.
@@ -39,3 +39,8 @@ A separate browser adaptation is available:
 - [Case study](https://alishah1029384756.github.io/AliShah1029384756/projects/university-retail-management.html)
 
 The browser preview uses fictional sample records and localStorage. It does not execute the original C#/WinForms code or connect to Oracle. Role selection is only a UI preview.
+
+
+## Database configuration and security boundary
+
+Set `ORACLE_CONNECTION_STRING` in the local process environment before running the coursework app, using a disposable local database. Never commit real credentials or connect this coursework application to production data. The checked-in `App.config` value is a placeholder only. The fixed Admin login and Seller password verification limitations remain; this application is not production-ready authentication software.
