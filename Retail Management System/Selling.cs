@@ -14,7 +14,7 @@ namespace Project
 {
     public partial class Selling : Form
     {
-        OracleConnection con = new OracleConnection(@"DATA SOURCE = localhost:1521/XE; USER ID=shayan;PASSWORD=system;");
+        OracleConnection con = new OracleConnection(System.Environment.GetEnvironmentVariable("ORACLE_CONNECTION_STRING") ?? throw new System.InvalidOperationException("Set ORACLE_CONNECTION_STRING before running this coursework app."));
 
         public Selling()
         {
