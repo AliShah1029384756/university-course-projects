@@ -40,7 +40,7 @@ This repository is cleaned for public upload:
 
 ### 1. Administrator Module
 
-- Sign in with fixed credentials (`admin` / `admin`)
+- Sign in using the local `IMS_ADMIN_USERNAME` and `IMS_ADMIN_PASSWORD` environment variables
 - Add new shopkeeper
 - Add new customer
 - Add new product
@@ -131,7 +131,7 @@ The implementation includes multiple OOP concepts expected by the assignment:
 
 ## Usage Flow (Recommended Demo)
 
-1. Login as Administrator (`admin` / `admin`).
+1. Configure `IMS_ADMIN_USERNAME` and `IMS_ADMIN_PASSWORD` in the local process environment, then log in as Administrator.
 2. Add at least one Shopkeeper and one Customer.
 3. Add products (either through Admin or Shopkeeper login).
 4. Login as Customer and add products to cart.
@@ -140,8 +140,8 @@ The implementation includes multiple OOP concepts expected by the assignment:
 ## Default Credentials
 
 - Administrator
-  - Username: `admin`
-  - Password: `admin`
+  - Credentials are read from `IMS_ADMIN_USERNAME` and `IMS_ADMIN_PASSWORD`.
+  - No default credentials are supplied.
 
 ## Submission Checklist
 
@@ -167,3 +167,8 @@ Before final submission:
 
 - The active IMS flow is implemented through `IMS.h`, `IMS.cpp`, and the current `main` in `MyForm.cpp`.
 - Keep file names and relative paths unchanged so runtime file loading works correctly.
+
+
+## Security boundary
+
+The fixed default administrator credential has been removed from the source. Set `IMS_ADMIN_USERNAME` and `IMS_ADMIN_PASSWORD` in the local process environment before running. The coursework login still uses a basic environment-configured comparison and is not a production authentication system. Do not use real customer data or production accounts.
