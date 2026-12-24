@@ -51,7 +51,10 @@ namespace Project
             {
                 if (cbSelectRole.SelectedItem.ToString() == "Admin")
                 {
-                    if (txtUsername.Text == "Admin" && txtPassword.Text == "Admin")
+                    string adminUsername = System.Environment.GetEnvironmentVariable("COURSEWORK_ADMIN_USERNAME");
+                    string adminPassword = System.Environment.GetEnvironmentVariable("COURSEWORK_ADMIN_PASSWORD");
+                    if (!string.IsNullOrEmpty(adminUsername) && !string.IsNullOrEmpty(adminPassword) &&
+                        txtUsername.Text == adminUsername && txtPassword.Text == adminPassword)
                     {
                         Product_Form Prod = new Product_Form();
                         Prod.Show();
@@ -66,8 +69,9 @@ namespace Project
                 {
                     // Assuming you are handling Seller login
                     con.Open();
-                    OracleDataAdapter sda = new OracleDataAdapter("SELECT count(*) FROM Seller WHERE Name = :name", con);
+                    OracleDataAdapter sda = new OracleDataAdapter("SELECT count(*) FROM Seller WHERE Name = :username AND Password = :password", con);
                     sda.SelectCommand.Parameters.Add(new OracleParameter(":username", txtUsername.Text));
+                    sda.SelectCommand.Parameters.Add(new OracleParameter(":password", txtPassword.Text));
                     DataTable dt = new DataTable();
                     sda.Fill(dt);
 
