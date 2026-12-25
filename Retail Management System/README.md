@@ -29,7 +29,7 @@ A C# Windows Forms retail management application using Oracle Managed Data Acces
 
 ## Important source cautions
 - Oracle connection strings are now read from the local `ORACLE_CONNECTION_STRING` environment variable; the checked-in `App.config` value is a placeholder. Treat any previously committed credential as exposed and rotate/revoke it if it was ever valid outside an isolated local test database.
-- The inspected Seller login handler checks whether the seller name exists but does not validate the entered password. The Admin login also uses hard-coded credentials. This is academic code, not production authentication.
+- The current Admin login reads credentials from local `COURSEWORK_ADMIN_USERNAME` and `COURSEWORK_ADMIN_PASSWORD` environment variables. Seller login validates both username and password in its database query. Seller passwords remain stored/compared in plain text, so this is coursework-only and not production authentication.
 - Some handlers have inconsistent Oracle parameter names and connection cleanup; database behaviour needs runtime validation and repair before real use.
 - The folder includes an HTML/CSS/JS scaffold labelled EduConnect. It is unrelated legacy material and is not a Retail Management System implementation.
 
