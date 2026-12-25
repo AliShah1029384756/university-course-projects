@@ -49,6 +49,11 @@ Sequence to Run Program:
 
 Admin credentials are supplied locally through `IMS_ADMIN_USERNAME` and `IMS_ADMIN_PASSWORD`; no default credential is provided.
 
+Sample Data:
+- `customer.txt` and `shopkeeper.txt` contain fictional coursework demo records only.
+- The email addresses use the reserved `example.com` domain; contact/address values are placeholders, not real contact details.
+- Sample password strings are not valid credentials. Do not use real personal data or production passwords in these files.
+
 Notes:
 - Replace roll number placeholders before final submission.
 - Usernames are kept unique across Shopkeeper and Customer records.
