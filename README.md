@@ -1,10 +1,10 @@
 # University Course Projects
 
-![Collection](https://img.shields.io/badge/Collection-16%20Course%20Projects-0ea5e9)
+![Collection](https://img.shields.io/badge/Archive-16%20Project%20Folders-0ea5e9)
 ![Coverage](https://img.shields.io/badge/Coverage-Core%20CS%20Domains-16a34a)
 ![Status](https://img.shields.io/badge/Status-Academic%20Archive-f59e0b)
 
-This repository is the dedicated academic archive for university coursework. It keeps project folders, overview notes, and portfolio references in one separate repository-style space so the public profile can point here directly.
+This repository is the dedicated academic archive for university coursework. It preserves 16 project folders, overview notes, and portfolio references. The folder count includes the separately attributed third-party Snake Game reference folder; it must not be counted as owner-authored project work.
 
 ## Repository Owner & Academic Context
 
@@ -98,4 +98,4 @@ Browse the [complete portfolio demo gallery](https://alishah1029384756.github.io
 - LinkedIn: https://linkedin.com/in/ali-naqvi-1a9576331
 - License: MIT (see [LICENSE](LICENSE))
 
-Last verified: April 3, 2026
+Documentation review: December 25, 2026 (static README/workflow review only; no build, tests or runtime verification performed).
