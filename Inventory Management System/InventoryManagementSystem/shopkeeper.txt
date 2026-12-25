@@ -1,1 +1,1 @@
-Ali|Khan|0001|ali_shop|ali.shop@example.com|shop123|25-03-2026|Male|B+|03000000001|Faisalabad
+Demo|Shopkeeper|0001|demo_shopkeeper|demo.shopkeeper@example.com|DEMO_ONLY_NOT_A_REAL_PASSWORD|01-01-2000|Not specified|N/A|0000000000|Fictional Demo Address
