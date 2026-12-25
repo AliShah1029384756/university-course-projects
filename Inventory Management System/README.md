@@ -76,7 +76,7 @@ This repository is cleaned for public upload:
 
 ## Data Files (Required)
 
-All data is persisted in project-local text files:
+All data is persisted in project-local text files. The checked-in customer and shopkeeper rows are clearly synthetic fixtures for coursework demonstration only; they are not real user accounts:
 
 - InventoryManagementSystem/shopkeeper.txt
 - InventoryManagementSystem/customer.txt
@@ -168,6 +168,11 @@ Before final submission:
 - The active IMS flow is implemented through `IMS.h`, `IMS.cpp`, and the current `main` in `MyForm.cpp`.
 - Keep file names and relative paths unchanged so runtime file loading works correctly.
 
+
+## Sample-data and security boundary
+
+- `customer.txt` and `shopkeeper.txt` contain fictional demo identities and reserved `example.com` email addresses. The contact number and address are non-personal placeholders; the sample password strings are not valid account credentials.
+- Never replace these fixtures with real customer/shopkeeper personal data or production credentials.
 
 ## Security boundary
 
