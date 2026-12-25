@@ -1,1 +1,1 @@
-Sara|Noor|0001|sara_customer|sara.customer@example.com|cust123|25-03-2026|Female|O+|03000000002|Chiniot
+Demo|Customer|0001|demo_customer|demo.customer@example.com|DEMO_ONLY_NOT_A_REAL_PASSWORD|01-01-2000|Not specified|N/A|0000000000|Fictional Demo Address
