@@ -3,9 +3,9 @@
 ![Course](https://img.shields.io/badge/Course-Operations%20Research-0ea5e9)
 ![Languages](https://img.shields.io/badge/Languages-Python%20%7C%20C%2B%2B-16a34a)
 
-Collection of Operations Research algorithms organized in two implementations:
-- Python (interactive scripts)
-- C++ (console implementations)
+Collection of Operations Research coursework routines in two language versions:
+- Python: broader interactive suite with the listed algorithm routines.
+- C++: partial console implementation. The menu includes placeholder entries for Big M, sensitivity analysis, duality, assignment, least-cost transportation, VAM, binary ILP and staged dynamic programming; these are not implemented in the current C++ source.
 
 ---
 
